@@ -53,6 +53,10 @@ function ToastyClassChores:SetSourceOfMagicEarlyWarningNoCombat(info, value)
     SourceOfMagic:Update()
 end
 
+function SourceOfMagic:PrintCurrentToken()
+    ToastyClassChores:Print(currentToken)
+end
+
 function SourceOfMagic:Initialize()
     sourceOfMagicDB = ToastyClassChores.db.profile.sourceOfMagic
     playerClass = ToastyClassChores.cdb.profile.class
@@ -215,6 +219,9 @@ function SourceOfMagic:RegisterCast(spellID, target)
         return
     end
     if spellID == buffSpellID then
+        if not UnitGroupRolesAssigned(target) == "HEALER" then
+            return
+        end
         local groupType
         local groupSize
         if IsInRaid() then
