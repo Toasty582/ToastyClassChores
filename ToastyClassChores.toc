@@ -1,4 +1,4 @@
-## Interface: 120100, 120105
+## Interface: 120100, 120105, 120107
 ## Title: Toasty Class Chores
 ## Notes: An addon designed to show class upkeep items such as shadowform and hunter pets.
 ## Author: Toasty
